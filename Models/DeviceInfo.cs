@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,137 +14,40 @@ namespace AMLSetupLib.Models
 {
     public class DeviceInfo
     {
-        private string SerialNumber;
-        private string Model;
-        private string Name;
-        private string Build;
-        private CurrentNetwork ActiveNetwork;
-        private BatteryStatus Battery;
-        private long AvailableStorage;
-        private string DeviceUpTime;
-        private string IpAddress;
-        private string WifiMacAddress;
-        private string EthernetMacAddress;
-        private string BtMacAddress;
+        [JsonProperty("ActiveNetwork")]
+        public CurrentNetwork ActiveNetwork { get; set; }
 
-        public string GetSerialNumber()
-        {
-            return SerialNumber;
-        }
+        [JsonProperty("AvailableStorage")]
+        public long AvailableStorage { get; set; }  // In bytes (e.g., ~23.5 GB)
 
-        void SetSerialNumber(string serialNumber)
-        {
-            SerialNumber = serialNumber;
-        }
+        [JsonProperty("Battery")]
+        public BatteryStatus Battery { get; set; }
 
-        public string GetModel()
-        {
-            return Model;
-        }
+        [JsonProperty("BtMacAddress")]
+        public string BtMacAddress { get; set; }
 
-        void SetModel(string model)
-        {
-            Model = model;
-        }
+        [JsonProperty("Build")]
+        public string Build { get; set; }
 
-        public string GetName()
-        {
-            return Name;
-        }
+        [JsonProperty("DeviceUpTime")]
+        public string DeviceUpTime { get; set; }  // Format: "HH:MM:SS"
 
-        void SetName(string name)
-        {
-            Name = name;
-        }
+        [JsonProperty("EthernetMacAddress")]
+        public string EthernetMacAddress { get; set; }
 
-        public string GetBuild()
-        {
-            return Build;
-        }
+        [JsonProperty("IpAddress")]
+        public string IpAddress { get; set; }
 
-        void SetBuild(string build)
-        {
-            Build = build;
-        }
+        [JsonProperty("Model")]
+        public string Model { get; set; }
 
-        public CurrentNetwork GetActiveNetwork()
-        {
-            return ActiveNetwork;
-        }
+        [JsonProperty("Name")]
+        public string Name { get; set; }
 
-        void SetActiveNetwork(CurrentNetwork activeNetwork)
-        {
-            ActiveNetwork = activeNetwork;
-        }
+        [JsonProperty("SerialNumber")]
+        public string SerialNumber { get; set; }
 
-        public BatteryStatus GetBattery()
-        {
-            return Battery;
-        }
-
-        void SetBattery(BatteryStatus battery)
-        {
-            Battery = battery;
-        }
-
-        public long GetAvailableStorage()
-        {
-            return AvailableStorage;
-        }
-
-        void SetAvailableStorage(long availableStorage)
-        {
-            AvailableStorage = availableStorage;
-        }
-
-        public string GetDeviceUpTime()
-        {
-            return DeviceUpTime;
-        }
-
-        void SetDeviceUpTime(string deviceUpTime)
-        {
-            DeviceUpTime = deviceUpTime;
-        }
-
-        public string GetIpAddress()
-        {
-            return IpAddress;
-        }
-
-        void SetIpAddress(string ipAddress)
-        {
-            IpAddress = ipAddress;
-        }
-
-        public string GetWifiMacAddress()
-        {
-            return WifiMacAddress;
-        }
-
-        void SetWifiMacAddress(string wifiMacAddress)
-        {
-            WifiMacAddress = wifiMacAddress;
-        }
-
-        public string GetEthernetMacAddress()
-        {
-            return EthernetMacAddress;
-        }
-
-        void SetEthernetMacAddress(string ethernetMacAddress)
-        {
-            EthernetMacAddress = ethernetMacAddress;
-        }
-
-        public string GetBtMacAddress()
-        {
-            return BtMacAddress;
-        }
-
-        void SetBtMacAddress(string btMacAddress)
-        {
-            BtMacAddress = btMacAddress;
-        }
+        [JsonProperty("WifiMacAddress")]
+        public string WifiMacAddress { get; set; }
     }
 }

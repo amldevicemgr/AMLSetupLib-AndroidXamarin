@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,27 +14,10 @@ namespace AMLSetupLib.Models
 {
     public class ProcessConfigResult
     {
-        private bool Success;
-        private List<FailedSdkTask> FailedTasks;
+        [JsonProperty("Success")]
+        public bool Success { get; set; }
 
-        public bool IsSuccess()
-        {
-            return Success;
-        }
-
-        void SetSuccess(bool success)
-        {
-            Success = success;
-        }
-
-        public List<FailedSdkTask> GetFailedTasks()
-        {
-            return FailedTasks;
-        }
-
-        void SetFailedTasks(List<FailedSdkTask> failedTasks)
-        {
-            FailedTasks = failedTasks;
-        }
+        [JsonProperty("FailedTasks")]
+        public List<FailedSdkTask> FailedTasks { get; set; }        
     }
 }

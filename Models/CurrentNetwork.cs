@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,60 +14,19 @@ namespace AMLSetupLib.Models
 {
     public class CurrentNetwork
     {
-        private string SSID;
-        private string RSSI;
-        private string BSSID;
-        private bool Connected;
-        private string LinkSpeed;
+        [JsonProperty("SSID")]
+        public string SSID { get; set; }
 
-        public string GetLinkSpeed()
-        {
-            return LinkSpeed;
-        }
+        [JsonProperty("RSSI")]
+        public string RSSI { get; set; } 
 
-        void SetLinkSpeed(string linkSpeed)
-        {
-            LinkSpeed = linkSpeed;
-        }
+        [JsonProperty("BSSID")]
+        public string BSSID { get; set; }
 
-        public bool IsConnected()
-        {
-            return Connected;
-        }
+        [JsonProperty("Connected")]
+        public bool Connected { get; set; }
 
-        void SetConnected(bool connected)
-        {
-            Connected = connected;
-        }
-
-        public string GetSSID()
-        {
-            return SSID;
-        }
-
-        void SetSSID(string SSID)
-        {
-            this.SSID = SSID;
-        }
-
-        public string GetRSSI()
-        {
-            return RSSI;
-        }
-
-        void SetRSSI(string RSSI)
-        {
-            this.RSSI = RSSI;
-        }
-
-        public string GetBSSID()
-        {
-            return BSSID;
-        }
-
-        void SetBSSID(string BSSID)
-        {
-            this.BSSID = BSSID;
-        }
+        [JsonProperty("LinkSpeed")]
+        public string LinkSpeed { get; set; }        
     }
 }

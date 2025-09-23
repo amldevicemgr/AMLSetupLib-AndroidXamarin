@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,38 +14,13 @@ namespace AMLSetupLib.Models
 {
     public class SdkError
     {
-        private string PackageName;
-        private int Type;
-        private string Reason;
+        [JsonProperty("PackageName")]
+        public string PackageName { get; set; }
 
-        public string GetPackageName()
-        {
-            return PackageName;
-        }
+        [JsonProperty("Type")]
+        public int Type { get; set; }
 
-        void SetPackageName(string packageName)
-        {
-            PackageName = packageName;
-        }
-
-        public int GetTypeInt()
-        {
-            return Type;
-        }
-
-        void SetType(int type)
-        {
-            Type = type;
-        }
-
-        public string GetReason()
-        {
-            return Reason;
-        }
-
-        void SetReason(string reason)
-        {
-            Reason = reason;
-        }
+        [JsonProperty("Reason")]
+        public string Reason { get; set; }        
     }
 }

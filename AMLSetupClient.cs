@@ -6,7 +6,6 @@ using Android.Widget;
 using Java.Lang;
 using System;
 using Newtonsoft.Json;
-using Android.Security.Identity;
 using Android.Util;
 
 namespace AMLSetupLib

@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,16 +14,7 @@ namespace AMLSetupLib.Models
 {
     public class FailedSdkTask
     {
-        private string Task;
-
-        public string GetTask()
-        {
-            return Task;
-        }
-
-        void SetTask(string task)
-        {
-            Task = task;
-        }
+        [JsonProperty("Task")]
+        public string Task { get; set; }       
     }
 }
