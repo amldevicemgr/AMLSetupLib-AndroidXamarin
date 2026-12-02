@@ -21,8 +21,9 @@ namespace AMLSetupLib.Helpers
         /// </summary>
         public static bool IsAMLDevice()
         {
-            string model = Build.Model;
-            return model.Equals("M7700") || model.Equals("M7800") || model.Equals("M6500") || model.Equals("KDT7") || model.Equals("M7800 BATCH");
+            string manufacturer = Build.Manufacturer;
+
+            return manufacturer.Equals("AML") || manufacturer.Equals("American Microsystems LTD.");
         }
 
         /// <summary>
